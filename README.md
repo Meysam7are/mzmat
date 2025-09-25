@@ -59,8 +59,16 @@ auto D = A * 5;            // Scalar multiplication
 
 ### Iterating Rows and Columns
 ```
-auto row_it = mat.row_iterator(); for (const auto& row : row_it) { for (size_t j = 0; j < row.size(); ++j) stdcout << row[j] << " "; stdcout << "\n"; }
-auto col_it = mat.col_iterator(); for (const auto& col : col_it) { for (size_t i = 0; i < col.size(); ++i) stdcout << col[i] << " "; stdcout << "\n"; }
+auto row_it = mat.row_iterator();
+for (const auto& row : row_it) {
+    for (size_t j = 0; j < row.size(); ++j)
+        stdcout << row[j] << " "; stdcout << "\n";
+}
+auto col_it = mat.col_iterator();
+for (const auto& col : col_it) {
+    for (size_t i = 0; i < col.size(); ++i)
+        stdcout << col[i] << " "; stdcout << "\n";
+}
 ```
 
 
@@ -76,9 +84,12 @@ auto sub = mat.column_view(1,4) // Non-owning matrix view of 4 columns starting 
 ```
 auto row_it = mat.row_iterator();
 std::vector<int> row_sums;
-std::transform(row_it.begin(), row_it.end(), stdback_inserter(row_sums), [](const auto& row) { return stdaccumulate(row.begin(), row.end(), 0); });
+std::transform(row_it.begin(), row_it.end(), stdback_inserter(row_sums),
+    [](const auto& row) { return stdaccumulate(row.begin(), row.end(), 0); });
+
 auto col_it = mat.col_iterator();
-auto count = stdcount_if(col_it.begin(), col_it.end(), [](const auto& col) { return stdall_of(col.begin(), col.end(), [](int v) { return v > 0; }); });
+auto count = stdcount_if(col_it.begin(), col_it.end(),
+    [](const auto& col) { return stdall_of(col.begin(), col.end(), [](int v) { return v > 0; }); });
 ```
 
 
